@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرکت طراحی سایت ایران گسترش</title>
+
+    <link rel="stylesheet" href="style home.css">
+     <link rel="icon" type="image/png" href="imgs/لوگو2.png">
+</head>
+<body>
+<!-- ===== Header ===== -->
+<header class="header"  <header id="hero">
+  <canvas id="codeCanvas"></canvas>
+  <div class="header-content">
+    <h1>Welcome to iran gostrsh</h1>
+    <p>iran gostrsh</p>
+
+    <div class="search-box">
+    <span class="search-icon"></span>
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="serch..."
+      autocomplete="off"
+    >
+    <div id="searchResults" class="search-results"></div>
+  </div>
+
+  </div>
+</header>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  #hero {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    background: #0a0a0a; /* پس‌زمینه تیره */
+  }
+
+  #codeCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #00ffcc; /* رنگ متن جذاب */
+    padding-top: 120px;
+    font-family: monospace;
+  }
+
+  .header-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .header-content p {
+    font-size: 1.2rem;
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('codeCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = canvas.parentElement.offsetHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  const letters = "0101010110011101001010"; // می‌تونی طول و ترکیب کد رو تغییر بدی
+  const fontSize = 18;
+  const columns = Math.floor(canvas.width / fontSize);
+  const drops = Array(columns).fill(0);
+
+  function draw() {
+    ctx.fillStyle = "rgba(10,10,10,0.15)"; // شفافیت پس‌زمینه برای trail effect
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ffcc"; // رنگ کد
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 50);
+</script>
+<br><br><br>
+  <div id="overlay" onclick="closeMenu()"></div>
+    <button class="menu-btn" onclick="openMenu()">☰</button>
+  
+
+
+
+
+</header>
+
+<!-- ===== Drawer Menu ===== -->
+<aside class="drawer" id="drawer" onclick="event.stopPropagation()">
+
+    <a href="porofil.html" onclick="goToAccount()">👤اطلاعات کاربری</a>
+    <a href="support.html">💬 پشتیبانی</a>
+    <a href="moshaver.html">📱مشاوره قبل خرید</a>
+    
+
+
+    <!-- سایر موارد -->
+    <div class="more-section">
+        <button class="more-btn" onclick="toggleMore()">
+            <span>سایر موارد</span>
+            <span class="arrow" id="more-arrow">▸</span>
+        </button>
+
+        <div class="more-list" id="more-list">
+            <a href="track.html">پیگیری سفارش</a>
+            <a href="tagherat.html">تغییرات قیمت</a>
+            <a href="save.html">نشان شده‌ها</a>
+            <a href="#">انتخاب شهر من</a>
+            <a href="irangostersh.html"> در باره ما</a>
+        </div>
+    </div>
+
+</aside>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<!-- ===== Overlay ===== -->
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<!-- ===== Main ===== -->
+<main class="main">
+
+    <!-- Categories -->
+    <section class="categories">
+        <a href="darkhast.html">
+        <button>ساخت پروژه</button>
+        </a>
+        <a href="khandan2.html">
+        <button>پیکیج ها</button>
+        </a>
+        <a href="keqar.html">
+          <button>ساخت کیوآرکد</button>
+        </a>
+        <a href="call.html">
+          <button>تماس با ما برای سفارش</button>
+        </a>
+        
+    </section>  
+</div>
+
+<video src=""></video>
+
+   <div class="product-card">
+
+  <!-- لینک صفحه محصول -->
+  <section class="products">
+
+    
+
+
+   </div>
+
+</main>
+
+
+<script src="index.js"></script>
+
+<footer style="background-color: cadetblue; width: 100%; " class="site-footer">
+
+  <div class="footer-container">
+
+    <!-- درباره ما -->
+    <div class="footer-col">
+      <h4>درباره فروشگاه</h4>
+      <p><img style="width: 20%; " src="imgs/معرفی شرکت.png">
+       ما تمامی سعی و تلاشمان این است که بهترین ها برایتان باشیم
+       درین فروشگاه آنلاین ما خدماتی برای بهبود کار شما اراعه می دهیم
+       در سراسر کشور.
+      </p>
+    </div>
+
+    <!-- لینک‌های مهم -->
+    <div class="footer-col">
+      <h4>لینک‌های مهم</h4>
+      <ul>
+        <li><a href="ghavanen.html">قوانین و مقررات</a></li>
+        <li><a href="">حریم خصوصی</a></li>
+        <li><a href="soalat.html">سوالات متداول</a></li>
+      </ul>
+    </div>
+
+    <!-- ارتباط با ما -->
+    <div class="footer-col">
+      <h4>ارتباط با ما</h4>
+      <p> <img style="width: 15%;" src="imgs/phon.png">09022541277</p>
+      <p>📧 saitgostar@gmail.com</p>
+      <p><img style="width: 15%;" src="imgs/adminp.png"> پشتیبانی: 15 تا 21</p>
+    </div>
+
+    <!-- نماد اعتماد -->
+    <div class="footer-col">
+      <h4>ویژگی ها</h4>
+      <p>سایت فروشگاهی</p>
+      <p>سایت شرکتی</p>
+      <p>سایت آنلاین شاپ</p>
+      <p>سایت کدنویسی شده</p>
+      <p>سایت آماده</p>
+      <p>سایت خصوصی</p>
+      <p>سایت کسب و کار</p>
+      <p>پروژه های آفیس</p>
+      <p>مشاوره خرید</p>
+      
+  </div>
+  <div style="width: 100%;" class="footer-bottom"><img style="width: 20%;" src="imgs/لوگو2.png">
+    © تمامی حقوق برای ایران گسترش محفوظ است
+    ساخته شده توسط شرکت ایران گسترش 
+  </div>
+
+</footer>
+</body>
+</html>
